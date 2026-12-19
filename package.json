@@ -28,6 +28,7 @@
     "@angular/router": "22.3.3",
     "@capacitor/android": "^8.7.1",
     "@capacitor/app": "8.1.2",
+    "@capacitor/camera": "^8.2.8",
     "@capacitor/core": "8.7.1",
     "@capacitor/haptics": "8.0.2",
     "@capacitor/keyboard": "8.0.6",

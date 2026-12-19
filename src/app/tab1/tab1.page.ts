@@ -1,34 +1,35 @@
-﻿import { Component, OnInit } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular';
-import { PushNotifications } from '@capacitor/push-notifications';
+﻿import { Component } from '@angular/core';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonInput, IonButton, IonIcon } from '@ionic/angular';
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { addIcons } from 'ionicons';
+import { image, location } from 'ionicons/icons';
 
 @Component({
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonInput, IonButton, IonIcon],
 })
-export class Tab1Page implements OnInit {
-  token = '';
-  ultimaNotificacion = '';
+export class Tab1Page {
+  foto: string | undefined;
 
-  async ngOnInit() {
-    PushNotifications.addListener('registration', (t) => {
-      this.token = t.value;
-      console.log('Token FCM:', t.value);
-    });
+  constructor() {
+    addIcons({ image, location });
+  }
 
-    PushNotifications.addListener('registrationError', (e) => {
-      console.error('Error de registro FCM:', e);
-    });
-
-    PushNotifications.addListener('pushNotificationReceived', (n) => {
-      this.ultimaNotificacion = `${n.title}: ${n.body}`;
-    });
-
-    const permiso = await PushNotifications.requestPermissions();
-    if (permiso.receive === 'granted') {
-      await PushNotifications.register();
+  async obtenerImagen() {
+    try {
+      const photo = await Camera.getPhoto({
+        quality: 90,
+        resultType: CameraResultType.Uri,
+        source: CameraSource.Prompt,
+        promptLabelHeader: 'Imagen',
+        promptLabelPhoto: 'Galería',
+        promptLabelPicture: 'Cámara',
+      });
+      this.foto = photo.webPath;
+    } catch {
+      // El usuario canceló: no se muestra nada
     }
   }
 }

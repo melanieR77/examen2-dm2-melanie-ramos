@@ -1,11 +1,22 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>Firebase FCM</ion-title>
+    <ion-title>Inicio</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <p><b>Token:</b></p>
-  <p style="word-break: break-all">{{ token }}</p>
-  <p><b>Última notificación:</b> {{ ultimaNotificacion }}</p>
+<ion-content>
+  @if (foto) {
+    <img [src]="foto" alt="Imagen seleccionada" class="foto" />
+  }
+
+  <ion-input placeholder="¿Qué estas pensando hoy?"></ion-input>
+
+  <div class="botones">
+    <ion-button (click)="obtenerImagen()">
+      <ion-icon slot="icon-only" name="image"></ion-icon>
+    </ion-button>
+    <ion-button>
+      <ion-icon slot="icon-only" name="location"></ion-icon>
+    </ion-button>
+  </div>
 </ion-content>
