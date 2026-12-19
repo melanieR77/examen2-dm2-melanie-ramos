@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'examen-2',
+  appId: 'com.Melanie.examen2',
+  appName: 'MelanieExamen2',
   webDir: 'www'
 };
 
