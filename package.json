@@ -44,6 +44,7 @@
     "@angular/cli": "22.3.1",
     "@angular/compiler-cli": "22.3.3",
     "@angular/language-service": "22.3.3",
+    "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "8.7.1",
     "@ionic/angular-toolkit": "^13.0.0",
     "@ionic/eslint-config": "^0.5.0",
