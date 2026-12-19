@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "937150154483",
+    "project_id": "melanieexamen2-ad4ac",
+    "storage_bucket": "melanieexamen2-ad4ac.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:937150154483:android:4e4837c6077944210e1986",
+        "android_client_info": {
+          "package_name": "com.Melanie.examen2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwem7W4a54JlDHgB9_NSUbPQSEKz1bwyU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
